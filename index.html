@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo">💰</span>
+      <h1>Expense Tracker</h1>
+    </div>
+    <button id="theme-toggle" class="btn-icon" title="Toggle dark/light mode">🌙</button>
+  </header>
+
+  <main class="container">
+
+    <!-- DASHBOARD SUMMARY CARDS -->
+    <section class="summary-cards">
+      <div class="card card-balance">
+        <p class="card-label">Total Balance</p>
+        <p class="card-amount" id="total-balance">RM 0.00</p>
+      </div>
+      <div class="card card-income">
+        <p class="card-label">Total Income</p>
+        <p class="card-amount" id="total-income">RM 0.00</p>
+      </div>
+      <div class="card card-expense">
+        <p class="card-label">Total Expenses</p>
+        <p class="card-amount" id="total-expense">RM 0.00</p>
+      </div>
+    </section>
+
+    <!-- SPENDING LIMIT ALERT -->
+    <div id="limit-alert" class="limit-alert hidden">
+      ⚠️ You have exceeded your monthly spending limit!
+    </div>
+
+    <div class="main-grid">
+
+      <!-- LEFT COLUMN: ADD TRANSACTION + CATEGORIES -->
+      <aside class="left-panel">
+
+        <!-- ADD TRANSACTION FORM -->
+        <section class="card form-card">
+          <h2>Add Transaction</h2>
+          <form id="transaction-form">
+
+            <div class="form-group">
+              <label for="tx-description">Description</label>
+              <input type="text" id="tx-description" placeholder="e.g. Lunch, Salary…" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tx-amount">Amount (RM)</label>
+              <input type="number" id="tx-amount" placeholder="0.00" step="0.01" min="0.01" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tx-type">Type</label>
+              <select id="tx-type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tx-category">Category</label>
+              <select id="tx-category"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="tx-date">Date</label>
+              <input type="date" id="tx-date" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Add Transaction</button>
+          </form>
+        </section>
+
+        <!-- CUSTOM CATEGORIES -->
+        <section class="card form-card">
+          <h2>Manage Categories</h2>
+          <div class="form-group">
+            <label for="new-category">New Category Name</label>
+            <input type="text" id="new-category" placeholder="e.g. Groceries" />
+          </div>
+          <button id="add-category-btn" class="btn btn-secondary btn-full">Add Category</button>
+          <ul id="category-list" class="category-list"></ul>
+        </section>
+
+        <!-- SPENDING LIMIT -->
+        <section class="card form-card">
+          <h2>Monthly Spending Limit</h2>
+          <div class="form-group">
+            <label for="spending-limit">Limit (RM)</label>
+            <input type="number" id="spending-limit" placeholder="e.g. 1000" min="0" step="0.01" />
+          </div>
+          <div class="limit-bar-wrap">
+            <div class="limit-bar-track">
+              <div id="limit-bar-fill" class="limit-bar-fill"></div>
+            </div>
+            <p id="limit-bar-label" class="limit-bar-label"></p>
+          </div>
+          <button id="save-limit-btn" class="btn btn-secondary btn-full">Save Limit</button>
+        </section>
+
+      </aside>
+
+      <!-- RIGHT COLUMN: TRANSACTIONS + MONTHLY SUMMARY -->
+      <section class="right-panel">
+
+        <!-- TRANSACTION LIST CONTROLS -->
+        <div class="card list-card">
+          <div class="list-header">
+            <h2>Transactions</h2>
+            <div class="list-controls">
+              <select id="filter-month" title="Filter by month"></select>
+              <select id="sort-by" title="Sort transactions">
+                <option value="date-desc">Newest First</option>
+                <option value="date-asc">Oldest First</option>
+                <option value="amount-desc">Amount ↓</option>
+                <option value="amount-asc">Amount ↑</option>
+                <option value="category">Category A–Z</option>
+              </select>
+              <button id="clear-all-btn" class="btn btn-danger" title="Clear all transactions">Clear All</button>
+            </div>
+          </div>
+
+          <!-- TRANSACTION LIST -->
+          <ul id="transaction-list" class="transaction-list">
+            <li class="empty-state">No transactions yet. Add one above!</li>
+          </ul>
+        </div>
+
+        <!-- MONTHLY SUMMARY VIEW -->
+        <div class="card summary-card">
+          <h2>Monthly Summary</h2>
+          <div class="summary-month-controls">
+            <button id="summary-prev" class="btn-icon">‹</button>
+            <span id="summary-month-label" class="summary-month-label"></span>
+            <button id="summary-next" class="btn-icon">›</button>
+          </div>
+
+          <div class="summary-totals">
+            <div class="summary-stat income-stat">
+              <span class="stat-label">Income</span>
+              <span class="stat-value" id="summary-income">RM 0.00</span>
+            </div>
+            <div class="summary-stat expense-stat">
+              <span class="stat-label">Expenses</span>
+              <span class="stat-value" id="summary-expense">RM 0.00</span>
+            </div>
+            <div class="summary-stat balance-stat">
+              <span class="stat-label">Net</span>
+              <span class="stat-value" id="summary-net">RM 0.00</span>
+            </div>
+          </div>
+
+          <!-- CATEGORY BREAKDOWN -->
+          <h3 class="breakdown-title">Expenses by Category</h3>
+          <ul id="category-breakdown" class="category-breakdown">
+            <li class="empty-state">No data for this month.</li>
+          </ul>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
